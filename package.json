@@ -1,0 +1,75 @@
+{
+  "name": "dsh-ai-receipt",
+  "version": "1.2.0",
+  "private": true,
+  "description": "AI 小票：在每轮对话结束、会话关闭、退出 DSH 或手动触发时，把真实 Token 用量与预估费用生成为可定制的热敏纸小票。",
+  "author": "ArkTsing",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArkTsing/dsh-ai-receipt.git"
+  },
+  "homepage": "https://github.com/ArkTsing/dsh-ai-receipt#readme",
+  "bugs": {
+    "url": "https://github.com/ArkTsing/dsh-ai-receipt/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "lib/fallback-prices.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/preview.svg",
+    "compat",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "COMPATIBILITY.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2",
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ai-receipt",
+    "thermal-receipt",
+    "token-usage"
+  ],
+  "icon": "icon.svg",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/receipt-core.js && node --check lib/svg-render.js && node --check lib/pricing.js",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm run check && npm test"
+  }
+}

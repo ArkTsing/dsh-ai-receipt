@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-26T02:04:36.647Z",
+  "declaredEngines": {
+    "dsh": "^0.3.0-rc.2",
+    "node": ">=22.19.0"
+  },
+  "liveSmoke": {
+    "date": "2026-12-26",
+    "pluginVersion": "1.2.0",
+    "dsh": "0.3.0-rc.2",
+    "node": "v24.16.0",
+    "result": "pass",
+    "coverage": [
+      "Host loads and exposes /api/ai-receipt",
+      "sidebar.panellist and main slots mounted",
+      "conversation.session.header.utilities manual ticket",
+      "generic shell.overlay auto popup and modal",
+      "turn-end automatic receipt with explicit turn/start time range",
+      "workspace ticket-number preset via saved settings",
+      "default total includes cached tokens; cache-hit percentage row",
+      "JSON, SVG, and PNG archives separated into format subfolders",
+      "legacy flat archive migration updates ledger and receipt JSON paths",
+      "receipt history and preference persistence"
+    ]
+  },
+  "contractAudit": [
+    {
+      "dsh": "0.2.3-alpha.4",
+      "declared": false,
+      "result": "pass",
+      "liveSmoke": "not-run",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
+    },
+    {
+      "dsh": "0.3.0-rc.1",
+      "declared": false,
+      "result": "pass",
+      "liveSmoke": "not-run",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
+    },
+    {
+      "dsh": "0.3.0-rc.2",
+      "declared": true,
+      "result": "pass",
+      "liveSmoke": "pass",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
+    },
+    {
+      "dsh": "0.3.0-rc.3",
+      "declared": true,
+      "result": "pass",
+      "liveSmoke": "not-run",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "declared": true,
+      "result": "pass",
+      "liveSmoke": "not-run",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
+    },
+    {
+      "dsh": "0.3.0-rc.5",
+      "declared": true,
+      "result": "pass",
+      "liveSmoke": "not-run",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
+    },
+    {
+      "dsh": "0.4.0-alpha.1",
+      "declared": false,
+      "result": "pass",
+      "liveSmoke": "not-run",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
+    }
+  ],
+  "notes": [
+    "Contract audit reads extracted published package sources/types; it does not execute DSH.",
+    "0.3.0-rc.2 through 0.3.0-rc.5 share the audited source files; differences are package metadata/build hashes.",
+    "0.3.0-rc.1 passes the same contract audit but sits below the declared lower bound.",
+    "0.2.3-alpha.4 passes the same contract audit but is a legacy alpha and stays outside the declared range.",
+    "0.4.0-alpha.1 passes this narrow contract audit but is a new prerelease line with broad package changes outside the declared range."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI receipts",
+    "description": "Turn real token usage into customizable thermal-paper receipts when a turn finishes, a session closes, DSH exits, or you print manually, archiving JSON, SVG, and PNG. Ticket numbers can use a session code or the workspace name preset, and receipts can show the billing period plus a per-turn “Task / time” timeline. Open “AI receipts” in the sidebar to preview history, tune paper style, copy, visible fields, triggers, output folder, and custom model prices; use the “Receipt” button in a conversation header to print immediately. The master auto-print switch can be turned off at any time. Everything stays local; only the public models.dev catalog is fetched. PNG is filled on the next open page after a DSH exit, while JSON/SVG are written immediately."
+  }
+}
