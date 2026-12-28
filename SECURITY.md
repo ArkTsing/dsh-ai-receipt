@@ -1,17 +1,17 @@
-# Security
+# 安全
 
-## Supported versions
+## 支持版本
 
-Security fixes are prepared for the latest released line, currently **1.2.x**, on the DSH range declared in `package.json`.
+安全修复面向最新的 `1.3.x` 版本线，以及 `package.json` 中声明的 DSH 兼容范围。
 
-## Reporting
+## 报告问题
 
-Use [Security → Report a vulnerability](https://github.com/ArkTsing/dsh-ai-receipt/security/advisories/new) for non-public reports. Include the plugin version, DSH version, reproduction steps, and affected files. Do not attach real API keys, conversation content, or private receipts.
+非公开报告请使用 [Security → Report a vulnerability](https://github.com/ArkTsing/dsh-ai-receipt/security/advisories/new)。请附上插件版本、DSH 版本、复现步骤与受影响文件。请勿附带真实 API 密钥、会话正文或包含隐私的小票。
 
-## Data flow
+## 数据流
 
-The plugin stores settings, a receipt index, and generated receipt files in the local DSH data folder. It reads token usage from committed session events. It does not upload conversation content. The only optional outbound request is the public `models.dev` price catalog.
+插件在本地 DSH 数据目录保存设置、小票索引与生成的小票文件。它只从已提交的会话事件读取 Token 用量，不上传会话内容。唯一的可选外部请求是读取 `models.dev` 公开价格目录。
 
-## Generated files
+## 生成的文件
 
-Ticket JSON intentionally excludes prompts, replies, tool arguments, and credentials. If “Show conversation title” is enabled, the title is written into receipt JSON and rendered on the receipt; it is off by default.
+小票 JSON 不包含提示词、回复、工具参数或凭据。只有显式开启「显示会话标题」时，会话标题才会写入小票 JSON 并显示在小票上；该选项默认关闭。

@@ -1,27 +1,24 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-26T02:04:36.647Z",
+  "auditedAt": "2026-12-28T09:02:57.852Z",
   "declaredEngines": {
-    "dsh": "^0.3.0-rc.2",
+    "dsh": "^0.3.0-rc.2 || ^0.4.0-rc.1",
     "node": ">=22.19.0"
   },
   "liveSmoke": {
-    "date": "2026-12-26",
-    "pluginVersion": "1.2.0",
-    "dsh": "0.3.0-rc.2",
-    "node": "v24.16.0",
+    "date": "2026-12-28",
+    "dsh": "0.4.0-rc.1",
+    "pluginVersion": "1.3.0",
+    "node": "v24.22.3 (DSH bundled Electron 44.11.5)",
     "result": "pass",
     "coverage": [
-      "Host loads and exposes /api/ai-receipt",
-      "sidebar.panellist and main slots mounted",
-      "conversation.session.header.utilities manual ticket",
-      "generic shell.overlay auto popup and modal",
-      "turn-end automatic receipt with explicit turn/start time range",
-      "workspace ticket-number preset via saved settings",
-      "default total includes cached tokens; cache-hit percentage row",
-      "JSON, SVG, and PNG archives separated into format subfolders",
-      "legacy flat archive migration updates ledger and receipt JSON paths",
-      "receipt history and preference persistence"
+      "installed from local package as dsh-ai-receipt@1.3.0 with application applied",
+      "Host API seeded turn 13 usage from committed DSH 0.4 session events",
+      "real manual receipt generated from conversation header",
+      "sidebar.panellist, main, shell.overlay and conversation.session.header.utilities occupants active",
+      "total input + output + cache read + cache write matched 19,630,484 Tokens",
+      "cache-hit row rendered 96.7% using cache read / prompt tokens",
+      "JSON, SVG and Canvas-uploaded PNG archived under json/, svg/ and png/ folders"
     ]
   },
   "contractAudit": [
@@ -185,13 +182,69 @@
         "providerProvenance": true,
         "conversationClientEntry": true
       }
+    },
+    {
+      "dsh": "0.4.0-rc.1",
+      "declared": true,
+      "result": "pass",
+      "liveSmoke": "pass",
+      "checks": {
+        "headerUtilitiesSlot": true,
+        "sidebarPanelSlot": true,
+        "overlaySlot": true,
+        "slotRegisterList": true,
+        "clientModuleLoader": true,
+        "webPrefixRoute": true,
+        "sessionEvent": true,
+        "snapshotEvents": true,
+        "inheritedEventCount": true,
+        "turnStartEvent": true,
+        "turnEndEvent": true,
+        "assistantMessageEvent": true,
+        "usageInputTokens": true,
+        "providerProvenance": true,
+        "conversationClientEntry": true
+      }
     }
   ],
   "notes": [
     "Contract audit reads extracted published package sources/types; it does not execute DSH.",
-    "0.3.0-rc.2 through 0.3.0-rc.5 share the audited source files; differences are package metadata/build hashes.",
-    "0.3.0-rc.1 passes the same contract audit but sits below the declared lower bound.",
-    "0.2.3-alpha.4 passes the same contract audit but is a legacy alpha and stays outside the declared range.",
-    "0.4.0-alpha.1 passes this narrow contract audit but is a new prerelease line with broad package changes outside the declared range."
-  ]
+    "Live smoke was executed against the running DSH Desktop 0.4.0-rc.1 installation.",
+    "Earlier live smoke on DSH 0.3.0-rc.2 is retained in historicalLiveSmokes.",
+    "0.4.0-alpha.1 passes the structural audit but is outside the declared engines.dsh range."
+  ],
+  "historicalLiveSmokes": [
+    {
+      "date": "2026-12-26",
+      "dsh": "0.3.0-rc.2",
+      "pluginVersion": "1.2.0",
+      "node": "v24.16.0",
+      "result": "pass",
+      "coverage": [
+        "Host loads and exposes /api/ai-receipt",
+        "sidebar.panellist and main slots mounted",
+        "conversation.session.header.utilities manual ticket",
+        "generic shell.overlay auto popup and modal",
+        "turn-end automatic receipt with explicit turn/start time range",
+        "workspace ticket-number preset via saved settings",
+        "default total includes cached tokens; cache-hit percentage row",
+        "JSON, SVG, and PNG archives separated into format subfolders",
+        "legacy flat archive migration updates ledger and receipt JSON paths",
+        "receipt history and preference persistence"
+      ]
+    }
+  ],
+  "upgradeGuides": {
+    "target": "0.4.0-rc.1",
+    "from": "0.3.0-rc.2",
+    "reviewed": [
+      "v0.3.0-rc.2",
+      "v0.3.0-rc.3",
+      "v0.3.0-rc.4",
+      "v0.4.0-alpha.1",
+      "v0.4.0-alpha.2",
+      "v0.4.0-alpha.3"
+    ],
+    "result": "No breaking guide item targets the Host routes, session event ingestion, public slots, locale service, or client module-loader surface used by this plugin."
+  }
 }

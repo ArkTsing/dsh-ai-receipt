@@ -1,10 +1,10 @@
-# Contributing
+# 参与贡献
 
-1. Use Node.js 22.19 or newer.
-2. Keep the plugin dependency-free at runtime; use only public DSH Host services and public Client slots.
-3. Run `npm run verify` before opening a change.
-4. Update the unit tests in `tests/core.test.mjs` for pure behavior, archive layout/migration, and `tests/compat.test.mjs` when the declared DSH range changes.
-5. When adding a DSH API surface, re-run the package contract audit described in `COMPATIBILITY.md` and update `COMPATIBILITY.md` plus `compat/dsh-compat.json`.
-6. Keep third-party attribution in `THIRD_PARTY_NOTICES.md` and `licenses/`.
+1. 使用 Node.js 22.19 或更新版本。
+2. 运行时保持零第三方依赖，只使用公开的 DSH Host 服务与 Client Slot。
+3. 提交改动前运行 `npm run verify`。
+4. 纯逻辑、归档目录与迁移行为的变化需更新 `tests/core.test.mjs`；声明的 DSH 版本范围变化需更新 `tests/compat.test.mjs`。
+5. 使用新的 DSH API 时，按 `COMPATIBILITY.md` 重新运行包契约审计，并同步更新 `COMPATIBILITY.md` 与 `compat/dsh-compat.json`。
+6. 保留 `THIRD_PARTY_NOTICES.md` 与 `licenses/` 中的第三方归属和许可证文本。
 
-Original contributions are accepted under the MIT + NO CLAUDE License (MITNC-1.0) in `LICENSE`.
+原创贡献采用 `LICENSE` 中的 MIT + NO CLAUDE License（MITNC-1.0）。

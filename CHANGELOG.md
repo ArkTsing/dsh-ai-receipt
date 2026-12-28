@@ -1,63 +1,79 @@
-# Changelog
+# 更新日志
+
+## 1.3.0 — 2026-12-28
+
+### 新增兼容
+
+- 适配 **DSH 0.4.0-rc.1**：`engines.dsh` 更新为 `^0.3.0-rc.2 || ^0.4.0-rc.1`。
+- 核对 0.4.0-rc.1 自带升级指南（`v0.3.0-rc.2`、`v0.3.0-rc.3`、`v0.3.0-rc.4`、`v0.4.0-alpha.1`、`v0.4.0-alpha.2`、`v0.4.0-alpha.3`），未发现影响本插件 Host 路由、Session 事件、公开 Slot 或客户端加载方式的破坏性变更。
+- 使用 DSH 0.4.0-rc.1 桌面端自带的 Electron 44.11.5 / Node v24.22.3 完成实机验证：四个 Slot 全部激活，从真实会话事件读取第 13 轮用量并成功出票，JSON / SVG / PNG 落盘正常。
+- 对 0.4.0-rc.1 的八个相关官方 npm 包重新运行契约审计，全部通过。
+
+### 文档与仓库
+
+- **中文成为默认文档语言**：`README.md` 现在直接显示中文；英文 README 保留为 `README.en.md`，并在中文 README 顶部提供切换入口。
+- `COMPATIBILITY.md`、`CHANGELOG.md`、`SECURITY.md`、`CONTRIBUTING.md`、`THIRD_PARTY_NOTICES.md` 全部改为中文默认，技术标识、许可证原文与公式保持准确。
+- 文档同步 0.3 / 0.4 双版本兼容矩阵、0.4.0-rc.1 实机数据与统计口径。
+- `github-ready/dsh-ai-receipt` 初始化为本地 Git 仓库并关联 `origin`；本地版本号提升为 `1.3.0`，未推送远端。
 
 ## 1.2.0 — 2026-12-26
 
-### Added
+### 新增
 
-- **Archives separated by format.** New receipts write to `<output>/json/<name>.json`, `<output>/svg/<name>.svg`, and `<output>/png/<name>.png` instead of mixing extensions in one folder.
-- Automatic **legacy archive migration** on startup: flat receipt files referenced by the ledger move into the three format folders; file paths in `ledger.json`, each receipt JSON, and API/list results are updated; repeated startups are idempotent.
-- Normalized preferences are now written back on startup when older settings files are missing new defaults or schema markers.
-- Unit/integration coverage for format-folder writes, PNG upload path, legacy migration, metadata consistency, and migration idempotence.
+- **按格式分目录归档**：新小票分别写入 `<输出根目录>/json/<名称>.json`、`svg/<名称>.svg`、`png/<名称>.png`，不再把三种扩展名混在同一目录。
+- **旧版平铺文件自动迁移**：启动时把账本引用的平铺小票移入三个格式目录，同步更新 `ledger.json`、每张小票 JSON 与 API / 历史列表中的文件路径；重复启动保持幂等。
+- 旧设置文件缺少新默认值或迁移标记时，启动时会将规范化后的偏好写回磁盘。
+- 新增测试覆盖：分目录写入、PNG 上传路径、旧版迁移、元数据一致性与重复迁移幂等性。
 
-### Changed
+### 变更
 
-- GitHub repository metadata and documentation now point to `ArkTsing/dsh-ai-receipt`.
-- README/README.zh reorganized for GitHub: installation routes, exact DSH range, unified accounting definitions, folder layout, migration notes, privacy, and third-party licensing.
-- Package version is `1.2.0`; DSH compatibility range remains `^0.3.0-rc.2`.
+- GitHub 仓库元数据与文档指向 `ArkTsing/dsh-ai-receipt`。
+- README 重整为面向 GitHub 的完整说明：安装方式、DSH 版本范围、统一统计口径、输出目录结构、迁移说明、隐私及第三方许可。
+- 版本号提升为 `1.2.0`；DSH 兼容范围当时为 `^0.3.0-rc.2`。
 
 ## 1.1.1 — 2026-12-26
 
-### Changed
+### 变更
 
-- **Default total formula** is now `input + output + cache read + cache write`, matching the all-token usage scope. Existing settings that still carry the 1.1.0 default (`io`) migrate once to `all`; explicit choices made after the migration are preserved. The legacy `input + output` and provider `totalTokens` formulas remain selectable.
-- Added preference schema marker `totalModeVersion: 2` for that one-time migration.
+- **默认总计口径**改为 `输入 + 输出 + 缓存读取 + 缓存写入`，与 all-token 用量口径一致。仍保留 1.1.0 默认值（`io`）的旧设置会一次性迁移为 `all`；迁移后显式选择的口径会保留。旧的 `输入 + 输出` 与供应商 `totalTokens` 仍可选择。
+- 增加偏好模式标记 `totalModeVersion: 2` 用于一次性迁移。
 
-### Added
+### 新增
 
-- **Cache hit row** (`缓存命中 / Cache hit`) in the token breakdown, enabled by default. It uses DSH's definition: `cache read ÷ (input + cache read + cache write)`, displayed as a percentage floored to one decimal. It can be hidden independently in Content → visibility, and the formula is shown beside the switches.
-- History card totals follow the current total formula instead of a hard-coded input/output sum.
-- Unit coverage for total migration, cache-hit rate boundaries, host settings round-trip, and SVG output; preview regenerated.
+- **「缓存命中」行**：位于 Token 明细中，默认显示。按 DSH 定义 `缓存读取 ÷（输入 + 缓存读取 + 缓存写入）` 计算，显示为向下保留 1 位小数的百分比；可在「内容 → 显示哪些内容」中单独关闭，开关旁展示计算公式。
+- 历史卡片的合计跟随当前总计口径，不再硬编码输入 / 输出之和。
+- 增加总计迁移、缓存命中率边界、Host 设置往返及 SVG 输出测试；重新生成预览图。
 
 ## 1.1.0 — 2026-12-26
 
-### Added
+### 新增
 
-- **Ticket number preset: workspace name.** Content → “Ticket number preset” can now choose `workspace`, producing numbers such as `AI_20261226_AI小票_T1_BDC0` from the session working directory. Names are NFKC-normalized, sanitized, uppercased, capped at 18 characters, and fall back to the session code when empty. Existing receipts keep their original ticket number.
-- **Billing period.** Receipts record the actual start/end timestamps of included tasks and can render a top “开票时间范围 / Billing period” row.
-- **Task / time timeline.** Included turns render as “任务 / 时间 / Task / time” rows with clock range and duration; session summaries show up to the latest 12 turns plus a folded count. Both rows are individually toggleable in Content.
-- **Compatibility matrix and contract audit tool.** `COMPATIBILITY.md`, `compat/dsh-compat.json`, `scripts/audit-dsh-contracts.mjs`, and `tests/compat.test.mjs`.
-- **GitHub repository packaging.** `.github/workflows/ci.yml` runs syntax checks, unit tests, and npm package verification on Node 22/24.
+- **小票号预设：工作区名称**。「内容 → 小票号预设」可选择 `workspace`，从会话工作目录生成类似 `AI_20261226_AI小票_T1_BDC0` 的票号。名称经 NFKC 规范化、非法字符清理、转大写并截断至 18 个字符；目录名为空时回退到会话短码。已有小票保留原票号。
+- **开票时间范围**：记录本张小票所含任务的真实起止时间，可选显示顶部「开票时间范围」行。
+- **「任务 / 时间」明细**：逐轮显示起止时间与耗时；整会话汇总最多展示最近 12 轮并标出折叠数量。两行可在内容页分别开关。
+- **兼容性矩阵与契约审计工具**：`COMPATIBILITY.md`、`compat/dsh-compat.json`、`scripts/audit-dsh-contracts.mjs`、`tests/compat.test.mjs`。
+- **GitHub 仓库打包**：`.github/workflows/ci.yml` 在 Node 22 / 24 上执行语法检查、单测与 npm 打包验证。
 
-### Changed
+### 变更
 
-- Project license is now **MIT + NO CLAUDE License (MITNC-1.0)**, `LicenseRef-MITNC-1.0`: MIT-style permissions with an exclusion for Anthropic/Claude-related parties. It is not a non-commercial restriction. Third-party portions keep their original MIT / Apache-2.0 licenses.
-- Third-party redistribution notices now include the exact upstream `pricing.js` reference/hash, upstream modification details, and the MIT notice for the `models.dev`-derived offline price snapshot.
-- `engines.dsh` remains `^0.3.0-rc.2`; audited declared releases are `0.3.0-rc.2`–`0.3.0-rc.5` (live smoke on rc.2 only).
-- Package version is `1.1.0`.
+- 原创部分许可证切换为 **MIT + NO CLAUDE License（MITNC-1.0）**，`LicenseRef-MITNC-1.0`：MIT 式宽松授权，附加对 Anthropic / Claude 相关方的排除条款，**不是** Non-Commercial 限制。第三方部分保留原 MIT / Apache-2.0 许可。
+- 第三方再分发声明补齐了 `pricing.js` 的确切上游来源与哈希、上游修改说明，以及 `models.dev` 离线价格快照的 MIT 许可。
+- 当时 `engines.dsh` 为 `^0.3.0-rc.2`，已审计版本为 `0.3.0-rc.2` 至 `0.3.0-rc.5`，仅 rc.2 实机验证。
+- 版本号为 `1.1.0`。
 
-### Fixed
+### 修复
 
-- Auto-popup image generation no longer forces PNG auto-archiving when “auto-save PNG” is off.
-- Changing receipt preferences clears stale PNG preview cache and closes an obsolete popup.
-- `Escape` closes the automatic receipt popup.
-- Manual print now flushes pending settings to the Host before generating, so a just-changed ticket preset or visibility option applies on the first click.
-- Output-directory apply button no longer sits inside a wrapping `<label>` with the path input.
-- PNG/SVG/DOM wrapping fixes for long ticket numbers, model names, billing range, and task rows.
-- Overnight task rows use compact clock ranges (`23:05~00:01 · 56m 31s`) so long durations no longer truncate in PNG/DOM.
+- 自动弹窗绘制图片时，不再在「自动保存 PNG」关闭的情况下强制归档 PNG。
+- 修改小票偏好时清除过期 PNG 预览缓存并关闭旧弹窗。
+- `Escape` 可关闭自动出票弹窗。
+- 手动出票前先等待待保存设置写入 Host，刚修改的票号预设或可见字段在第一次点击时即生效。
+- 输出目录的「应用目录」按钮不再放在同时包裹路径输入框的 `<label>` 内。
+- 修复长票号、模型名、开票范围及任务明细在 PNG / SVG / DOM 中的换行与截断。
+- 跨夜任务改用紧凑时间范围（如 `23:05~00:01 · 56m 31s`），长耗时不再被截断。
 
 ## 1.0.0 — 2026-12-26
 
-- Initial local release of **AI 小票 / dsh-ai-receipt**.
-- Automatic receipts on turn end, DSH exit, optional session close, and manual header button.
-- Host API, real usage accounting, USD/RMB estimates, offline price snapshot, custom prices, history, ledger, deterministic archive filenames.
-- Public-slot Client UI: sidebar studio, full customization tabs, modal accessibility, auto popup, Canvas PNG export and download.
+- **AI 小票 / dsh-ai-receipt** 首个本地版本。
+- 支持每轮结束、DSH 退出、可选会话关闭自动出票，以及会话头部手动出票。
+- Host API、真实用量统计、USD / RMB 费用估算、离线价格快照、自定义单价、历史、账本与确定性归档文件名。
+- 基于公开 Slot 的 Client 界面：侧栏工作室、完整定制页、弹窗可访问性、自动弹窗、Canvas PNG 导出与下载。

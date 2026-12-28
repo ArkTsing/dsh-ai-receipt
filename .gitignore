@@ -1,0 +1,20 @@
+# dependencies (none required at runtime)
+node_modules/
+
+# local artifacts
+*.tgz
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.env
+.env.*
+_compat/
+_tmp*/
+
+# editors
+.idea/
+.vscode/
+
+# generated receipt archives
+receipts/
